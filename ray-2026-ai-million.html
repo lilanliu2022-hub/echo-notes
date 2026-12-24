@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ray 年度演讲：2027 做 AI 百万超级个体</title>
+<style>
+  :root {
+    --outer: #FFFFFF;
+    --sheet: #F3EFE6;
+    --inner: #FAF8F3;
+    --border: #DFDAD0;
+    --text: #242823;
+    --muted: #6C695F;
+    --green: #2E5E49;
+    --green-soft: #E5ECE6;
+    --clay: #B8533C;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 18px 12px 48px;
+    background: var(--outer);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: 15.5px;
+    line-height: 1.82;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 620px;
+    margin: 0 auto;
+  }
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 2px 6px 12px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .top-bar strong {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .sheet {
+    background: var(--sheet);
+    border-radius: 24px;
+    padding: 28px 22px 32px;
+  }
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--clay);
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: 25px;
+    line-height: 1.38;
+    font-weight: 800;
+    margin: 0 0 12px;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  h1 .hl {
+    color: var(--clay);
+  }
+  .lead {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0 0 16px;
+    line-height: 1.72;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+  .tag {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--green-soft);
+    color: var(--green);
+  }
+  .spot-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 4px 0 18px;
+  }
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 26px 0;
+  }
+  .divider-clay {
+    height: 1.5px;
+    background: var(--clay);
+    opacity: 0.65;
+    margin: 26px 0 18px;
+  }
+  h2 {
+    font-size: 18px;
+    font-weight: 750;
+    margin: 0 0 14px;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    line-height: 1.45;
+  }
+  h2 .ch {
+    color: var(--clay);
+    font-weight: 800;
+  }
+  h3 {
+    font-size: 15.2px;
+    font-weight: 700;
+    margin: 18px 0 8px;
+    color: var(--text);
+  }
+  p { margin: 0 0 12px; }
+  ul { margin: 6px 0 14px; padding-left: 18px; }
+  li { margin-bottom: 6px; }
+  .spark-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--clay);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .note-box {
+    border-left: 3px solid var(--green);
+    padding: 4px 0 4px 14px;
+    margin: 12px 0 16px;
+    color: #363C35;
+    font-size: 14.5px;
+    line-height: 1.75;
+  }
+  .note-box strong { color: var(--green); }
+  .clay-bar {
+    border-left: 3px solid #D9B4AA;
+    padding: 2px 0 2px 14px;
+    margin: 10px 0 16px;
+    font-size: 14.8px;
+  }
+  .inner-card {
+    background: var(--inner);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 16px;
+    margin: 14px 0;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 14px 0 18px;
+  }
+  .stat {
+    background: var(--inner);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 16px;
+  }
+  .stat .big {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--green);
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat .big small {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-left: 3px;
+  }
+  .stat .lbl {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .flow-card {
+    background: #EAE4D7;
+    border-radius: 16px;
+    padding: 16px 16px;
+    margin: 14px 0 18px;
+  }
+  .flow-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 10px;
+  }
+  .flow-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .dot-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    background: var(--green);
+    color: #FFFFFF;
+    font-size: 11.5px;
+    font-weight: 800;
+    margin-right: 4px;
+  }
+  .flow-arr {
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .flow-desc {
+    font-size: 13px;
+    color: #464B44;
+    margin-top: 10px;
+    line-height: 1.65;
+  }
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.8px;
+  }
+  .pill {
+    background: var(--green-soft);
+    color: var(--green);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  figure {
+    margin: 14px 0 18px;
+    background: var(--inner);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 7px;
+  }
+  figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+  }
+  figcaption {
+    font-size: 11.8px;
+    color: var(--muted);
+    text-align: center;
+    padding: 7px 4px 2px;
+  }
+  .price-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  .price-table td {
+    padding: 7px 2px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .price-table td:last-child {
+    text-align: right;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .price-table tr.total td {
+    border-bottom: none;
+    border-top: 1.5px solid var(--green);
+    color: var(--green);
+    font-weight: 800;
+    padding-top: 9px;
+  }
+  .todo-item {
+    background: var(--inner);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px 15px;
+    margin-bottom: 10px;
+  }
+  .todo-item strong {
+    display: block;
+    font-size: 14.5px;
+    margin-bottom: 3px;
+  }
+  .todo-item span {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .archive-line {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+    line-height: 1.7;
+  }
+  details {
+    margin-top: 16px;
+    background: var(--inner);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 15px;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 13.5px;
+    color: var(--green);
+    user-select: none;
+  }
+  pre {
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    line-height: 1.65;
+    color: #363C35;
+    margin: 12px 0 0;
+    max-height: 520px;
+    overflow-y: auto;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top-bar">
+    <strong>Ray 年度演讲 · 完整复盘</strong>
+    <span>2026-12-23 · 02:55:18</span>
+  </div>
+
+  <div class="sheet">
+    <div class="eyebrow">年度演讲直播 · 3 段录音 + 7 张原图</div>
+    <h1>2027 做 AI 百万超级个体：<span class="hl">别再做 99% 的原始人</span></h1>
+    <p class="lead">从「对话框改文案」跨到「AI + SOP + 8 套业务知识库」，完整拆解高客单陪跑 0→1→10→100 与出海全球华人。</p>
+
+    <div class="tags">
+      <span class="tag">#学习</span>
+      <span class="tag">#工作</span>
+      <span class="tag">#AI超级百万</span>
+    </div>
+
+    <svg class="spot-svg" viewBox="0 0 560 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M12 28 C120 8, 220 42, 340 22 C430 7, 500 28, 548 16" stroke="#DFDAD0" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="96" cy="20" r="4" fill="#2E5E49"/>
+      <circle cx="222" cy="30" r="4" fill="#B8533C"/>
+      <circle cx="348" cy="20" r="4" fill="#D8A756"/>
+      <circle cx="470" cy="21" r="4" fill="#2E5E49"/>
+    </svg>
+
+    <div class="spark-label">✦ 三句话核心结论</div>
+    <div class="clay-bar">
+      <p><strong>1. AI 的唯一评判标准是商业结果。</strong>只用豆包/DeepSeek 改标题写文案只是「加速动作」；AI 只放大已有商业，不负责从 0 造商业。</p>
+      <p><strong>2. 高客单按「0→1→10→100」顺序走。</strong>0→1 别先搞公域流量，主战场在私域：找清晰问题 + 高频发高转化朋友圈持续出摊。</p>
+      <p style="margin-bottom:0;"><strong>3. 护城河是「AI + SOP + 核心知识库」。</strong>产品跑稳后别乱开新业务，直接出海做全球华人；人负责创意审美，AI 负责干活。</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2><span class="ch">一</span>关键数据快照</h2>
+    <div class="stats">
+      <div class="stat">
+        <div class="big">92<small>元</small></div>
+        <div class="lbl">AI 跑 2 小时做出宣传片（外包 5–20 万）</div>
+      </div>
+      <div class="stat">
+        <div class="big">80<small>%</small></div>
+        <div class="lbl">0→1 第一笔高客单来自私域</div>
+      </div>
+      <div class="stat">
+        <div class="big">2.3<small>倍</small></div>
+        <div class="lbl">套用内容 SOP 后小红书涨粉提速</div>
+      </div>
+      <div class="stat">
+        <div class="big">350<small>+ 位</small></div>
+        <div class="lbl">已服务专家（145 案例 · 48 赛道）</div>
+      </div>
+    </div>
+
+    <div class="flow-card">
+      <div class="flow-title">三阶段推进顺序（做生意像做菜，别乱顺序）</div>
+      <div class="flow-row">
+        <span><span class="dot-num">1</span>0→1 价值验证</span><span class="flow-arr">→</span>
+        <span><span class="dot-num">2</span>1→10 稳定经营</span><span class="flow-arr">→</span>
+        <span><span class="dot-num">3</span>10→100 协作放大</span>
+      </div>
+      <div class="flow-desc">先卖出第一笔陪跑 → 再聚焦高客单定位、搭知识库与 SOP 标准化 → 最后围绕同一产品放大客户量并出海全球华人。</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2><span class="ch">二</span>开场去魅：99% 原始人 vs 1% 现代人</h2>
+    <div class="note-box">
+      <strong>讲师的关键判断：</strong>「学了所有的技术、所有的 AI，有没有落地成你的商业结果，这就是标准。」把宣传片 Skill 免费给你，没有你的个人素材与客户案例，明天也做不出来。
+    </div>
+    <ul>
+      <li><strong>宣传片实测（GPT-6.3 Astra + Codex）：</strong>AI 自跑 10 小时，视频号转发 300+、私域拉群 400+ 人、公域获客 20 人。</li>
+      <li><strong>三类人（引用硅谷投资人 Elad Gil）：</strong>0.001% 造大模型；99% 原始人用对话框辅助加速；1% 现代人用 AI 重构全流程。</li>
+      <li><strong>三年三步走：</strong>小红书 3 个月 5000 粉变现 500 元 → Notion 599 元录播课卖近 2000 份破百万 → 公众号 12 个月涨 13–15 万粉（宣传片提 19 万 [待核实]）→ 放弃知识付费转高客单陪跑，单笔最高 <strong>10 万+</strong>。</li>
+    </ul>
+
+    <div class="inner-card" style="text-align:center;">
+      <div class="eyebrow" style="color:var(--green);margin-bottom:8px;">高客单创业飞轮</div>
+      <div class="pills">
+        <span class="pill">更高客单价</span><span>→</span>
+        <span class="pill">更少客户</span><span>→</span>
+        <span class="pill">更自由生活</span><span>→</span>
+        <span class="pill">更多精力</span><span>→</span>
+        <span class="pill">更专业能力</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2><span class="ch">三</span>0→1 与 1→10：实操框架与原图</h2>
+
+    <h3>1. 0→1 只抓方向 + 私域高频出摊</h3>
+    <div class="clay-bar">
+      <p>小红书 <strong>33 万粉</strong> 和 <strong>2.8 万粉</strong> 的泛赛道博主月变现仍 <strong>≤ 3000 元</strong>；Ray 的第一笔高客单是美国华人团队主动找他搭 Notion 系统付了 <strong>1 万多</strong>。</p>
+      <p style="margin-bottom:0;"><strong>二选一看「谁收益上限更高」：</strong>雅思 1 单 5000 元（考 7.0 封顶） vs 瑜伽馆转型 2 单 4 万（月入 1–2 万转 10 万+，无上限）。</p>
+    </div>
+    <ul>
+      <li><strong>发圈铁证：</strong>2025.08 卖 2999 元训练营，50–60 条朋友圈成交 30 万（<strong>单条价值 &gt; 6000 元</strong>）。本次演讲一轮对话排出 36 条朋友圈。</li>
+      <li><strong>学员实绩：</strong>青少年疗愈日更 4 条一周变现 <strong>6000+</strong>；疗愈客户用私域销售 AI <strong>2 天成交 10 课（转化率 100%）</strong>；儿童健康公众号 <strong>2 个月零起步变现 1 万+</strong>。</li>
+    </ul>
+
+    <h3>2. 1→10：搭建能干活的 AI 员工（4 步法）</h3>
+    <p>Ray 展示的 16 位 AI 员工测算<strong>一年省约 100 万人力成本</strong>。</p>
+    <figure>
+      <img src="assets/ray-2026/01_AI员工搭建4步法.jpg" alt="如何搭建能干活的 AI 员工">
+      <figcaption>现场截图 ①：了解你本人 → 了解业务 → 具体 SOP → 迭代反馈机制</figcaption>
+    </figure>
+
+    <h3>3. 创作 SOP：对标库 + SCQA 自检表</h3>
+    <div class="note-box">
+      <strong>「图文跟短视频获客没有任何区别。客户给我付费，付的其实是那套核心的 SOP、知识库和现成工具。」</strong>
+    </div>
+    <figure>
+      <img src="assets/ray-2026/02_创作SOP_SCQA与对标库.jpg" alt="创作 SOP Notion 实操截图">
+      <figcaption>现场截图 ②：Notion 对标库 + SCQA 开头与中间干货 Checklist</figcaption>
+    </figure>
+
+    <h3>4. 8 套业务知识库体系（支撑涨价 3 倍）</h3>
+    <figure>
+      <img src="assets/ray-2026/06_8套业务知识库体系.jpg" alt="8 套业务知识库体系">
+      <figcaption>现场截图 ③：定位素材 / 公域内容 / 直播朋友圈 / 客户跟进</figcaption>
+    </figure>
+
+    <div class="divider"></div>
+
+    <h2><span class="ch">四</span>10→100 与商业样本拆解</h2>
+    <p>稳定赚钱后，<strong>别急着开第二条业务线，或强行把 1 万涨到 10–20 万</strong>。2027 增长重点是<strong>出海全球华人</strong>（产品定位不变，靠小红书已触达澳、欧、北美，下一步官网 + 邮件营销 + 投流）。</p>
+
+    <figure>
+      <img src="assets/ray-2026/03_一年期高客单陪跑交付模型.jpg" alt="一年期高客单商业陪跑交付模型">
+      <figcaption>现场截图 ④：AI+SOP 商业俱乐部一年期交付模型（定方向 → 看目标 → 跑业务 → 看结果）</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/ray-2026/04_CEO驾驶舱_业务看板.jpg" alt="CEO 驾驶舱业务看板">
+      <figcaption>现场截图 ⑤：CEO 商业驾驶舱（业务看板 · 详拆见独立文件《CEO商业驾驶舱专项拆解》）</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/ray-2026/05_CEO驾驶舱_商业里程碑.jpg" alt="CEO 驾驶舱商业里程碑">
+      <figcaption>现场截图 ⑥：CEO 商业驾驶舱（商业里程碑 · 三阶段切换与四件事）</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/ray-2026/07_价值锚点报价表.jpg" alt="价值锚点报价表">
+      <figcaption>现场截图 ⑦：价值锚点清单（前 5 项合计 ¥73,200）</figcaption>
+    </figure>
+
+    <div class="inner-card">
+      <table class="price-table">
+        <tr><td>1v1 战略咨询</td><td>¥9,800</td></tr>
+        <tr><td>CEO 驾驶舱</td><td>¥36,000</td></tr>
+        <tr><td>AI+SOP 高客单商业课</td><td>¥9,800</td></tr>
+        <tr><td>RAY 商业分身（28 智能体）</td><td>¥9,600</td></tr>
+        <tr><td>全套 8 套业务知识库</td><td>¥8,000</td></tr>
+        <tr class="total"><td>截图价值锚点合计（另含线下营 ¥19,800）</td><td>¥73,200</td></tr>
+      </table>
+      <p style="margin:10px 0 0;font-size:13px;color:var(--muted);">日常价 <strong>¥29,800/年</strong> → 活动价 <strong>¥24,800/年</strong>（约 ¥2,000/月）· 承诺：一年不回本，全额退费。</p>
+    </div>
+
+    <div class="divider-clay"></div>
+
+    <h2><span class="ch">五</span>待办与下一步行动</h2>
+    <div class="todo-item">
+      <strong>1. 判清自己所处阶段（0→1 / 1→10 / 10→100）</strong>
+      <span>按做菜顺序，一次只解决当下唯一核心矛盾。</span>
+    </div>
+    <div class="todo-item">
+      <strong>2. 先攒起 3 个种子库</strong>
+      <span>个人经历库、咨询/对话逐字稿库、用户痛点库，再慢慢扩到 8 套。</span>
+    </div>
+    <div class="todo-item">
+      <strong>3. 用两把尺子筛「女性人生教练」细分定位</strong>
+      <span>哪个方向收益上限更高？哪类人此刻最紧急、最需要？</span>
+    </div>
+    <div class="todo-item">
+      <strong>4. 私域先排一周朋友圈持续出摊</strong>
+      <span>结合 SCQA Checklist，先把能解决什么具体问题说清楚。</span>
+    </div>
+
+    <div class="archive-line">整理说明：本页为公开学习笔记精华卡片（含 7 张现场截图，已隐去原始逐字稿与个人本地路径）。个别口播昵称与涨粉口径以讲师本人发布为准。</div>
+
+    
+  </div>
+</div>
+</body>
+</html>

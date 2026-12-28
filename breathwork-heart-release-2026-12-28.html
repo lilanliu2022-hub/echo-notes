@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>释放压抑 · 带练/引导词速查卡</title>
+<style>
+  :root {
+    --bg-outer: #FFFFFF;
+    --card-bg: #F2EBDF;
+    --card-inner: #FAF7F1;
+    --text-main: #2A241E;
+    --text-muted: #6C6156;
+    --accent: #9E4A36;
+    --accent-soft: #E5D4C8;
+    --border: #E0D6C6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg-outer);
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    line-height: 1.7;
+    padding: 20px 14px 48px;
+  }
+  .card {
+    max-width: 640px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    border-radius: 24px;
+    padding: 26px 20px 30px;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 14px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .tag {
+    background: rgba(158, 74, 54, 0.12);
+    color: var(--accent);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+  h1 {
+    font-size: 24px;
+    line-height: 1.3;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  h1 .hl { color: var(--accent); }
+  .subtitle {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+  .warn-bar {
+    background: rgba(158, 74, 54, 0.09);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 10px 13px;
+    font-size: 13.5px;
+    margin-bottom: 18px;
+  }
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--accent);
+    margin: 22px 0 10px;
+    letter-spacing: 0.02em;
+  }
+  .pose-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 14px 0 18px;
+  }
+  @media (max-width: 440px) {
+    .pose-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .pose-item {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 10px 6px 9px;
+    text-align: center;
+  }
+  .pose-item svg {
+    width: 100%;
+    max-width: 96px;
+    height: 82px;
+    display: block;
+    margin: 0 auto;
+  }
+  .pose-item .pt {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-top: 4px;
+    line-height: 1.3;
+  }
+  .pose-item .ps {
+    font-size: 10.5px;
+    color: var(--accent);
+    margin-top: 2px;
+  }
+  .inner-card {
+    background: var(--card-inner);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .step {
+    display: flex;
+    gap: 11px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 14px;
+  }
+  .step:last-child { border-bottom: none; padding-bottom: 0; }
+  .step:first-child { padding-top: 0; }
+  .num {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+  .step .meta {
+    display: block;
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 600;
+    margin: 2px 0;
+  }
+  .step .t {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    margin-left: 4px;
+    font-weight: 400;
+  }
+  .script {
+    border-left: 3px solid var(--accent-soft);
+    padding: 4px 0 4px 12px;
+    margin: 10px 0;
+    font-size: 14px;
+  }
+  .script strong {
+    display: block;
+    font-size: 12px;
+    color: var(--accent);
+    margin-bottom: 2px;
+  }
+  .qa-item {
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 13.8px;
+  }
+  .qa-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .qa-item:first-child { padding-top: 0; }
+  .qa-item .q {
+    font-weight: 700;
+    color: var(--text-main);
+  }
+  .qa-item .a {
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .footer {
+    margin-top: 18px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    text-align: center;
+  }
+  .back {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: var(--accent);
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+  <article class="card">
+    <div class="meta-row">
+      <span class="tag">#呼吸疗愈</span>
+      <span class="tag">带练速查卡</span>
+      <span>2026-12-28</span>
+      <span>·</span>
+      <span>实操 60 min</span>
+    </div>
+
+    <h1>释放压抑：<span class="hl">带练步骤 &amp; 引导词速查卡</span></h1>
+    <p class="subtitle">心轮深呼吸实操笔记 · 复练或带练时 1 分钟翻出来照着走（已脱敏，不含学员隐私与原稿）</p>
+
+    <div class="warn-bar">
+      <strong>开场必查（禁忌）：</strong>近期<strong>血压不稳定</strong>（忽上忽下）或正在服<strong>精神类药物</strong>者不做；带小宝宝的妈妈建议白天单独练。新同学坐着，老同学可站起律动。
+    </div>
+
+    <div class="eyebrow">✦ 6 个动作小人图解（一眼看懂怎么做）</div>
+    <div class="pose-grid">
+      <div class="pose-item">
+        <svg viewBox="0 0 100 84" aria-label="1. 落地找资源区">
+          <line x1="16" y1="74" x2="84" y2="74" stroke="#E0D6C6" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="50" cy="20" r="8" fill="#F2EBDF" stroke="#9E4A36" stroke-width="2"/>
+          <path d="M50 28 L50 54 M50 54 L36 62 L36 73 M50 54 L64 62 L64 73" fill="none" stroke="#2A241E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M50 35 C38 38, 38 46, 48 44" fill="none" stroke="#9E4A36" stroke-width="2" stroke-linecap="round"/>
+          <path d="M50 35 C62 38, 62 46, 52 44" fill="none" stroke="#9E4A36" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="50" cy="43" r="4" fill="#9E4A36" opacity="0.28"/>
+          <circle cx="50" cy="43" r="1.8" fill="#9E4A36"/>
+        </svg>
+        <div class="pt">1. 落地·资源区</div>
+        <div class="ps">手放温暖支持处</div>
+      </div>
+
+      <div class="pose-item">
+        <svg viewBox="0 0 100 84" aria-label="2. 心轮充能开肩">
+          <line x1="16" y1="74" x2="84" y2="74" stroke="#E0D6C6" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="50" cy="21" r="8" fill="#F2EBDF" stroke="#9E4A36" stroke-width="2"/>
+          <path d="M50 29 L50 54 M50 54 L37 64 L37 73 M50 54 L63 64 L63 73" fill="none" stroke="#2A241E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M50 36 L26 29 M50 36 L74 29" fill="none" stroke="#9E4A36" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M22 36 Q18 28 24 22 M78 36 Q82 28 76 22" fill="none" stroke="#9E4A36" stroke-width="1.4" stroke-dasharray="2 2"/>
+          <path d="M41 42 Q50 36 59 42" fill="none" stroke="#9E4A36" stroke-width="1.6"/>
+        </svg>
+        <div class="pt">2. 开肩扩胸</div>
+        <div class="ps">吸气撑开前胸</div>
+      </div>
+
+      <div class="pose-item">
+        <svg viewBox="0 0 100 84" aria-label="3. 推墙立边界">
+          <line x1="14" y1="74" x2="86" y2="74" stroke="#E0D6C6" stroke-width="2" stroke-linecap="round"/>
+          <line x1="74" y1="16" x2="74" y2="73" stroke="#9E4A36" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="38" cy="21" r="8" fill="#F2EBDF" stroke="#9E4A36" stroke-width="2"/>
+          <path d="M38 29 L36 54 M36 54 L28 73 M36 54 L48 73" fill="none" stroke="#2A241E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M38 36 L71 36" fill="none" stroke="#9E4A36" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M71 31 L71 41" stroke="#9E4A36" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M54 27 L64 27 M61 24 L64 27 L61 30" fill="none" stroke="#9E4A36" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="pt">3. 推墙说「不」</div>
+        <div class="ps">伸直撑住立边界</div>
+      </div>
+
+      <div class="pose-item">
+        <svg viewBox="0 0 100 84" aria-label="4. 膻中穴向上滑推">
+          <line x1="16" y1="74" x2="84" y2="74" stroke="#E0D6C6" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="50" cy="19" r="8" fill="#F2EBDF" stroke="#9E4A36" stroke-width="2"/>
+          <path d="M50 27 L50 56 M50 56 L37 64 L37 73 M50 56 L63 64 L63 73" fill="none" stroke="#2A241E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M50 36 L38 45 L47 45 M50 36 L62 45 L53 45" fill="none" stroke="#2A241E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="50" cy="45" r="3" fill="#9E4A36"/>
+          <path d="M50 42 L50 31 M47 34 L50 31 L53 34" fill="none" stroke="#9E4A36" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M58 21 Q66 19 66 25" fill="none" stroke="#9E4A36" stroke-width="1.4" stroke-dasharray="2 2"/>
+        </svg>
+        <div class="pt">4. 推膻中+发声</div>
+        <div class="ps">两乳中向上滑推</div>
+      </div>
+
+      <div class="pose-item">
+        <svg viewBox="0 0 100 84" aria-label="5. 掌心朝上迎接爱">
+          <line x1="14" y1="74" x2="86" y2="74" stroke="#E0D6C6" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="38" cy="21" r="8" fill="#F2EBDF" stroke="#9E4A36" stroke-width="2"/>
+          <path d="M38 29 L38 54 M38 54 L29 73 M38 54 L47 73" fill="none" stroke="#2A241E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M38 38 L66 36 Q72 36 74 32" fill="none" stroke="#9E4A36" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M62 24 C62 20, 67 20, 67 24 C67 20, 72 20, 72 24 C72 28, 67 31, 67 31 C67 31, 62 28, 62 24 Z" fill="#9E4A36" opacity="0.75"/>
+          <path d="M60 44 L48 44 M51 41 L48 44 L51 47" fill="none" stroke="#9E4A36" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="pt">5. 迎接爱回心</div>
+        <div class="ps">掌心朝上吸回心口</div>
+      </div>
+
+      <div class="pose-item">
+        <svg viewBox="0 0 100 84" aria-label="6. 交叉抱腋下整合">
+          <line x1="16" y1="74" x2="84" y2="74" stroke="#E0D6C6" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="50" cy="21" r="8" fill="#F2EBDF" stroke="#9E4A36" stroke-width="2"/>
+          <path d="M50 29 L50 55 M50 55 L36 64 L36 73 M50 55 L64 64 L64 73" fill="none" stroke="#2A241E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M40 35 L60 45 M60 35 L40 45" fill="none" stroke="#9E4A36" stroke-width="2.3" stroke-linecap="round"/>
+          <circle cx="50" cy="40" r="14" fill="none" stroke="#9E4A36" stroke-width="1.2" stroke-dasharray="2.5 2.5" opacity="0.65"/>
+        </svg>
+        <div class="pt">6. 抱腋下整合</div>
+        <div class="ps">双手交叉静坐回归</div>
+      </div>
+    </div>
+
+    <div class="eyebrow">✦ 6 步带练动作表</div>
+    <div class="inner-card">
+      <div class="step">
+        <div class="num">1</div>
+        <div><strong>落地 &amp; 锚定资源区</strong><span class="t">19:10–30:30</span>
+          <span class="meta">鼻吸口呼（吐更长、张嘴发声）→ 回鼻吸鼻呼</span>
+          双脚踩地、微松牙关；双手放到身体温暖支持的部位（心口/腹部）建立「资源区」。
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <div><strong>心轮充能 &amp; 松解</strong><span class="t">30:30–35:55</span>
+          <span class="meta">深鼻吸口呼（可切口吸口呼）</span>
+          吸气打开肩胸、吐气松后背，身体像海浪起伏；松解肩胛骨、胸椎、脖子。
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <div><strong>推墙立边界</strong><span class="t">35:57–39:45</span>
+          <span class="meta">吸气到心 · 吐气往前推并说「不」</span>
+          双手心前伸直撑住「无形的墙」，观想越界的人或事并拒绝；结束时<strong>一点一点慢慢松开</strong>。
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">4</div>
+        <div><strong>膻中穴 &amp; 喉轮按压疏解</strong><span class="t">39:49–48:50</span>
+          <span class="meta">张大嘴长吐气发声 / 叹息呻吟</span>
+          哪疼轻触哪；拇指从两乳中间<strong>膻中穴</strong>向上滑推到锁骨中间，允许打嗝、干呕、排痰。
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">5</div>
+        <div><strong>立结界 → 掌心朝上迎接爱</strong><span class="t">48:53–59:15</span>
+          <span class="meta">深度口吸口呼 + 全身律动</span>
+          再推墙立结界（「这是我的领地」）；随后掌心朝上呼唤渴望爱的人，随吸气带回心口。
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">6</div>
+        <div><strong>锁骨下按压 &amp; 整合收尾</strong><span class="t">59:18–19:43</span>
+          <span class="meta">吐气按压发声 → 放慢回鼻吸鼻呼</span>
+          按压两侧<strong>锁骨下方</strong>（左右各做）；最后双手回心口 → <strong>交叉抱腋下</strong>静坐 → 搓热掌心敷脸回归。
+        </div>
+      </div>
+    </div>
+
+    <div class="eyebrow">✦ 可直接念的原话引导词</div>
+    <div class="inner-card">
+      <div class="script">
+        <strong>破冰 · 自我保护机制</strong>
+        「回顾过往，为了避免心受伤，我用过哪些机制保护自己？冷漠、用笑掩饰悲伤、忙着工作离家人远一点、还是干脆闭嘴不说话……」
+      </div>
+      <div class="script">
+        <strong>节奏提醒 + 资源区</strong>
+        「慢慢地吸，吐气更长一点，不要那么快，吸得快很容易晕。」「哪个部位温暖、在支持着你？把手放那里，情绪承受不住时随时回来。」
+      </div>
+      <div class="script">
+        <strong>推墙说「不」</strong>
+        「用力推着这堵墙，可以说出来，也可以用方言说：『不！这不是我要听的话，这不是真相，我不接受，请你离我远一点，离开。』」
+      </div>
+      <div class="script">
+        <strong>迎接爱</strong>
+        「双手掌心朝上，真实地表达：『我想要爱。』呼唤他的名字，随着吸气，把所有想要的爱带回到你的心。」
+      </div>
+      <div class="script">
+        <strong>锁骨下释放 &amp; 回归</strong>
+        「越痛越要喊，越痛越要吸。」「双手交叉放在腋下，静静感受双脚踩地，动动脚趾手指，搓热掌心敷脸，慢慢睁开眼。」
+      </div>
+    </div>
+
+    <div class="eyebrow">✦ 现场反应 &amp; 安抚速查</div>
+    <div class="inner-card">
+      <div class="qa-item">
+        <div class="q">吸气急、浅、容易晕</div>
+        <div class="a">放慢节奏；用「闻一朵刚绽放的茉莉花」引导慢吸。</div>
+      </div>
+      <div class="qa-item">
+        <div class="q">打嗝、想吐、排痰、流泪、喉咙痒</div>
+        <div class="a">正常释放信号，提前告知「允许打哈欠、流泪、吐痰，不用憋」。</div>
+      </div>
+      <div class="qa-item">
+        <div class="q">脖子 / 颈椎 / 肩胛骨疼</div>
+        <div class="a">能量从心经肩臂和脖子往上冲；不硬推脖子，用手随呼吸轻捋，或起身加大脊柱律动。</div>
+      </div>
+      <div class="qa-item">
+        <div class="q">当晚亢奋睡不着 / 特别困</div>
+        <div class="a">亢奋是交感神经被激活（明天白天补觉即可）；困是打开后正常疲劳，直接睡。</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      Echo 风格 · 主题 D 带练速查卡（脱敏精简版）<br>
+      <a class="back" href="index.html">← 返回学习卡片库</a>
+    </div>
+  </article>
+</body>
+</html>
